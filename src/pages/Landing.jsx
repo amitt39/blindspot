@@ -16,10 +16,10 @@ export default function Landing() {
         <section className="flex flex-col gap-4 pb-16 md:pb-24">
           <div className="@container relative isolate flex flex-col items-center gap-3 pt-16 text-center md:pt-24">
             <HeroArtwork />
-            <h1 className="max-w-3xl text-3xl leading-[1.2] font-semibold tracking-tight text-balance text-foreground sm:text-4xl md:text-6xl">
+            <h1 className="max-w-3xl text-3xl leading-[1.2] font-[650] tracking-tight text-balance text-foreground sm:text-4xl md:text-6xl md:font-semibold">
               See what you're missing.
             </h1>
-            <p className="max-w-lg text-lg leading-relaxed text-balance text-muted-foreground">
+            <p className="max-w-lg text-base leading-relaxed text-balance text-muted-foreground md:text-lg">
               Challenge your assumptions, uncover hidden risks, and see your
               decisions from a different perspective.
             </p>
