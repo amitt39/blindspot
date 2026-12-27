@@ -111,6 +111,11 @@ li:not([data-playing]) .action > span:last-child {
     animation: fill 2.8s linear;
   }
 
+  /* Let the full question settle before advancing to the analysis. */
+  li:first-child .progress {
+    animation-duration: 4s;
+  }
+
   /* Override the animation shorthands without resetting their delays or progress. */
   .paused *,
   .paused *::before,

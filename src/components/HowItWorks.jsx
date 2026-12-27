@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import styles from "./HowItWorks.module.css";
 
-const decision = "Should I switch careers?";
+const decision = "Should I lend money to a close friend?";
 
 function DescribePreview() {
   const topics = [
@@ -65,9 +65,9 @@ function DescribePreview() {
 }
 
 const analysis = [
-  { icon: Layers, title: "Hidden assumptions", text: "A new career will suit you." },
-  { icon: TriangleAlert, title: "Potential risks", text: "Your income could drop." },
-  { icon: Split, title: "Alternative perspectives", text: "Try a side project first." },
+  { icon: Layers, title: "Hidden assumptions", text: "They’ll pay me back on time." },
+  { icon: TriangleAlert, title: "Potential risks", text: "A delay could strain our trust." },
+  { icon: Split, title: "Alternative perspectives", text: "Could I help in another way?" },
 ];
 
 function AnalysePreview() {
@@ -92,7 +92,7 @@ function AnalysePreview() {
 }
 
 function ReflectPreview() {
-  const actions = ["Talk to a mentor", "Try a side project", "Revisit in a month"];
+  const actions = ["Can I afford a loss?", "Would we feel equal?", "When can they pay?"];
 
   return (
     <div className={`${styles.artwork} flex size-full max-w-80 items-center justify-center`}>
@@ -150,16 +150,50 @@ const steps = [
   },
 ];
 
+// A new run restarts only the selected artwork and its progress bar.
+function startRun(current, number, visible) {
+  return {
+    number,
+    runs: { ...current.runs, [number]: (current.runs[number] ?? 0) + 1 },
+    visible,
+  };
+}
+
+const visibilityThreshold = 0.5;
+
+// Follow the grid's container breakpoint, including changes to its parent width.
+function cardsAreStacked(cards) {
+  const [first, second] = steps;
+  return cards[first.number]?.offsetTop !== cards[second.number]?.offsetTop;
+}
+
+function distanceFromCenter(card) {
+  const { top, bottom, height } = card.getBoundingClientRect();
+  const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+  if (visible < height * visibilityThreshold) return Infinity;
+  return Math.abs(top + height / 2 - window.innerHeight / 2);
+}
+
 export default function HowItWorks() {
   const sectionRef = useRef(null);
   const cards = useRef({});
+  const scrollTarget = useRef(null);
+  const [stacked, setStacked] = useState(null);
   const [playback, setPlayback] = useState(() => {
     const visible = typeof IntersectionObserver === "undefined";
     return { number: visible ? steps[0].number : null, runs: {}, visible };
   });
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      setStacked(cardsAreStacked(cards.current));
+    });
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (stacked !== false || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.at(-1).isIntersecting;
@@ -176,20 +210,82 @@ export default function HowItWorks() {
 
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [stacked]);
+
+  useEffect(() => {
+    if (!stacked || typeof IntersectionObserver === "undefined") return;
+
+    let multipleVisible = false;
+    let scrollTimer;
+
+    function syncPlayback() {
+      // A resize can move the cards into one row before the observer disconnects.
+      if (!cardsAreStacked(cards.current)) return;
+
+      // Read all three positions together, even if a fast scroll skipped a card.
+      let closest = null;
+      let distance = Infinity;
+      let visibleCount = 0;
+      for (const { number } of steps) {
+        const offset = distanceFromCenter(cards.current[number]);
+        if (!Number.isFinite(offset)) continue;
+        visibleCount++;
+        if (offset < distance) {
+          closest = number;
+          distance = offset;
+        }
+      }
+      multipleVisible = visibleCount > 1;
+
+      // Ignore cards passed on the way to a heading's destination.
+      const target = scrollTarget.current;
+      if (target && target !== closest) return;
+      clearTimeout(scrollTimer);
+      scrollTarget.current = null;
+      setPlayback((current) => {
+        if (!closest) return current.visible ? { ...current, visible: false } : current;
+        if (current.number === closest && current.visible) return current;
+        if (target === closest) return { ...current, visible: true };
+        return startRun(current, closest, true);
+      });
+    }
+
+    const observer = new IntersectionObserver(syncPlayback, { threshold: [0, visibilityThreshold] });
+
+    function onScroll() {
+      // Two fully visible cards can trade places without crossing a threshold.
+      if (multipleVisible || scrollTarget.current) syncPlayback();
+      if (scrollTarget.current) {
+        // Recover if a gesture interrupts smooth scrolling before the target arrives.
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          if (!scrollTarget.current) return;
+          scrollTarget.current = null;
+          syncPlayback();
+        }, 150);
+      }
+    }
+
+    for (const { number } of steps) observer.observe(cards.current[number]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", syncPlayback);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", syncPlayback);
+      clearTimeout(scrollTimer);
+      scrollTarget.current = null;
+    };
+  }, [stacked]);
 
   function play(number) {
-    // Restart only the selected artwork and bar, even for clicks batched in one frame.
-    setPlayback((current) => ({
-      number,
-      runs: { ...current.runs, [number]: (current.runs[number] ?? 0) + 1 },
-      visible: current.visible,
-    }));
+    scrollTarget.current = null;
+    setPlayback((current) => startRun(current, number, stacked || current.visible));
   }
 
-  // Only the progress animation advances playback. Reduced motion disables it in CSS.
+  // Only the three-column layout advances when the progress animation ends.
   function advance(next) {
-    if (!next) return;
+    if (stacked || !next) return;
     setPlayback((current) => {
       if (current.number !== playback.number || current.runs !== playback.runs) return current;
       // An animationend already queued on exit must wait for re-entry.
@@ -200,6 +296,15 @@ export default function HowItWorks() {
 
   function playFromHeading(number) {
     const card = cards.current[number];
+    if (stacked) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const visible = Number.isFinite(distanceFromCenter(card));
+      scrollTarget.current = number;
+      setPlayback((current) => startRun(current, number, visible));
+      card.querySelector("button").focus({ preventScroll: true });
+      card.scrollIntoView({ block: "center", behavior: reducedMotion ? "instant" : "smooth" });
+      return;
+    }
     if (card.getBoundingClientRect().bottom > window.innerHeight) {
       card.querySelector("button").focus({ preventScroll: true });
       card.scrollIntoView({ block: "nearest" });
@@ -232,7 +337,7 @@ export default function HowItWorks() {
       <ol className="mt-9 grid grid-cols-1 gap-x-4 gap-y-10 @min-[45rem]:mt-12 @min-[45rem]:grid-cols-3">
         {steps.map(({ number, title, description, preview }, index) => {
           const active = playback.number === number;
-          const run = playback.runs[number] ?? 0;
+          const run = `${stacked}-${playback.runs[number] ?? 0}`;
           return (
             <li
               key={number}
