@@ -2,7 +2,7 @@ const currentYear = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-border py-8 text-sm text-muted-foreground md:py-10">
+    <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3  py-8 text-sm text-muted-foreground md:py-10">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-2 text-lg font-[650] tracking-[-0.04em] text-foreground">
           <svg
