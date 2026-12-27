@@ -55,9 +55,16 @@ export default function DashboardPreview() {
             variant="ghost"
             aria-pressed={decision.id === selectedId}
             onClick={() => setSelectedId(decision.id)}
-            className="h-auto min-h-11 cursor-pointer gap-2.5 px-3 py-2.5 text-start whitespace-normal text-sidebar-foreground/75 transition-none
-              hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-primary focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar
-              aria-pressed:bg-sidebar-primary aria-pressed:text-sidebar-primary-foreground aria-pressed:hover:bg-sidebar-primary @2xl:py-3"
+            className="h-auto min-h-11 cursor-pointer gap-2.5 px-3 py-2.5
+  text-start whitespace-normal text-sidebar-foreground/75
+  transition-none hover:bg-sidebar-accent
+  focus-visible:ring-2 focus-visible:ring-sidebar-primary
+  focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar
+  aria-pressed:bg-sidebar-foreground/8
+  aria-pressed:font-medium
+  aria-pressed:text-sidebar-foreground
+  aria-pressed:hover:bg-sidebar-foreground/8
+  @2xl:py-3"
           >
             <FileText
               aria-hidden="true"
@@ -74,7 +81,7 @@ export default function DashboardPreview() {
       <div className="min-w-0 flex-1 px-5 @max-3xs:px-2 @2xl:px-6 @4xl:px-8">
         <h2
           aria-live="polite"
-          className="py-5 text-lg font-bold tracking-tight text-balance @2xl:py-6 @2xl:text-xl @4xl:text-[1.375rem]"
+          className="py-5 text-lg font-bold tracking-tight text-balance @2xl:py-6 @2xl:text-xl @4xl:text-[1.375rem] @4xl:font-semibold"
         >
           {selectedDecision.title}
         </h2>

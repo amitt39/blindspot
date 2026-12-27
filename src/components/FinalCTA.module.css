@@ -1,0 +1,28 @@
+textarea:not(:placeholder-shown) + .example {
+  display: none;
+}
+
+.example bdi::before {
+  content: "";
+  display: inline-block;
+  width: max(1px, 0.025em);
+  height: 0.9em;
+  margin-inline-end: 0.15em;
+  vertical-align: -0.1em;
+  background: var(--muted-foreground);
+}
+
+textarea:focus + .example bdi::before {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  textarea:not(:focus) + .example bdi::before {
+    animation: blink 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 42%, 100% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+}
