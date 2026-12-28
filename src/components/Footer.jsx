@@ -13,7 +13,7 @@ const themeOptions = [
 export default function Footer() {
   const { theme, setTheme } = useContext(ThemeContext);
   return (
-    <footer className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-5 py-8 text-sm text-muted-foreground max-[17rem]:gap-x-2 md:flex md:flex-wrap md:justify-between md:gap-x-8 md:gap-y-3 md:py-10">
+    <footer className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-5 py-8 text-sm text-muted-foreground max-[17rem]:gap-x-2 md:flex md:flex-wrap md:justify-between md:gap-x-8 md:gap-y-3 md:py-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center gap-2 text-lg font-[650] tracking-[-0.04em] text-foreground">
           <svg

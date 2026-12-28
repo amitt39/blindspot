@@ -6,7 +6,6 @@ import HeroArtwork from "@/components/HeroArtwork";
 import HowItWorks from "@/components/HowItWorks";
 import Philosophy from "@/components/Philosophy";
 import FinalCTA from "@/components/FinalCTA";
-import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
 
 export default function Landing() {
@@ -31,7 +30,10 @@ export default function Landing() {
               )}
             >
               Analyse a decision
-              <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 rtl:rotate-180"
+              />
             </Link>
           </div>
           <DashboardPreview />
@@ -40,7 +42,6 @@ export default function Landing() {
         <Philosophy />
         <FinalCTA />
       </main>
-      <Footer />
     </div>
   );
 }
