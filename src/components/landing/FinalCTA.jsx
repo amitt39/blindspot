@@ -1,9 +1,25 @@
+import { useNavigate } from "react-router";
+import { useState } from "react";
 import styles from "./FinalCTA.module.css";
 import useRotatingPhrases from "@/hooks/useRotatingPhrases";
 
 export default function FinalCTA() {
+  const navigate = useNavigate();
+
   const { index, sectionRef, updateIdle, rotating, phrases } =
     useRotatingPhrases();
+
+  const [decision, setDecision] = useState("");
+
+  function handleChange(e) {
+    setDecision(e.target.value);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    navigate("/analyse", { state: { decision: decision.trim() } });
+  }
+
   return (
     <section
       ref={sectionRef}
@@ -14,12 +30,16 @@ export default function FinalCTA() {
           Write the question you keep coming back to.
         </label>
       </h2>
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-b border-foreground/50 pb-3 focus-within:border-foreground focus-within:shadow-[0_1px_currentColor] hover:border-foreground motion-safe:transition-[border-color,box-shadow] @2xl:mt-6 @2xl:gap-8 @2xl:pb-5">
+      <form
+        onSubmit={handleSubmit}
+        className="mt-4 flex flex-wrap items-center gap-3 border-b border-foreground/50 pb-3 focus-within:border-foreground focus-within:shadow-[0_1px_currentColor] hover:border-foreground motion-safe:transition-[border-color,box-shadow] @2xl:mt-6 @2xl:gap-8 @2xl:pb-5"
+      >
         <div className="grid min-w-0 grow basis-40 grid-cols-1 text-[clamp(1.25rem,3.8cqi,3rem)] leading-[1.4]">
           <textarea
             id="final-decision"
             name="decision"
             dir="auto"
+            maxLength={500}
             rows={2}
             placeholder=" "
             aria-describedby="decision-example"
@@ -27,6 +47,8 @@ export default function FinalCTA() {
             onInput={updateIdle}
             onBlur={updateIdle}
             className="col-start-1 row-start-1 field-sizing-content max-h-[6lh] w-full min-w-0 resize-none overflow-y-auto bg-transparent py-[0.4em] font-medium tracking-tight wrap-anywhere caret-foreground focus:outline-hidden"
+            value={decision}
+            onChange={handleChange}
           />
           <span
             aria-hidden="true"
@@ -54,8 +76,7 @@ export default function FinalCTA() {
           </span>
         </div>
         <button
-          type="button"
-          disabled
+          type="submit"
           aria-label="Analyse decision"
           className="group ms-auto size-[clamp(2.25rem,5.4cqi,4.125rem)] shrink-0 rounded-full bg-primary text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         >
@@ -77,7 +98,7 @@ export default function FinalCTA() {
             </g>
           </svg>
         </button>
-      </div>
+      </form>
     </section>
   );
 }

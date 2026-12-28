@@ -1,7 +1,12 @@
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-export default function AdditionalContext({ showContext, example }) {
+export default function AdditionalContext({
+  showContext,
+  formData,
+  errors,
+  handleChange,
+}) {
   return (
     <div
       id="additional-context"
@@ -14,9 +19,18 @@ export default function AdditionalContext({ showContext, example }) {
         <Textarea
           id="context"
           name="context"
-          placeholder={example.context}
+          aria-invalid={!!errors.context}
+          aria-describedby={errors.context ? "context-error" : undefined}
+          placeholder="Describe your current situation..."
           maxLength={2000}
+          value={formData.context}
+          onChange={handleChange}
         />
+        {errors.context && (
+          <p id="context-error" className="text-sm text-destructive">
+            {errors.context}
+          </p>
+        )}
       </div>
 
       {/* Desired outcome */}
@@ -25,9 +39,18 @@ export default function AdditionalContext({ showContext, example }) {
         <Textarea
           id="outcome"
           name="outcome"
-          placeholder={example.outcome}
+          aria-invalid={!!errors.outcome}
+          aria-describedby={errors.outcome ? "outcome-error" : undefined}
+          placeholder="Describe your desired outcome..."
           maxLength={1000}
+          value={formData.outcome}
+          onChange={handleChange}
         />
+        {errors.outcome && (
+          <p id="outcome-error" className="text-sm text-destructive">
+            {errors.outcome}
+          </p>
+        )}
       </div>
 
       {/* Constraints */}
@@ -36,9 +59,20 @@ export default function AdditionalContext({ showContext, example }) {
         <Textarea
           id="constraints"
           name="constraints"
-          placeholder={example.constraints}
+          aria-invalid={!!errors.constraints}
+          aria-describedby={
+            errors.constraints ? "constraints-error" : undefined
+          }
+          placeholder="Describe any limitations you face..."
           maxLength={1000}
+          value={formData.constraints}
+          onChange={handleChange}
         />
+        {errors.constraints && (
+          <p id="constraints-error" className="text-sm text-destructive">
+            {errors.constraints}
+          </p>
+        )}
       </div>
 
       {/* Concerns */}
@@ -47,9 +81,18 @@ export default function AdditionalContext({ showContext, example }) {
         <Textarea
           id="concerns"
           name="concerns"
-          placeholder={example.concerns}
+          aria-invalid={!!errors.concerns}
+          aria-describedby={errors.concerns ? "concerns-error" : undefined}
+          placeholder="Describe what worries you..."
           maxLength={1000}
+          value={formData.concerns}
+          onChange={handleChange}
         />
+        {errors.concerns && (
+          <p id="concerns-error" className="text-sm text-destructive">
+            {errors.concerns}
+          </p>
+        )}
       </div>
     </div>
   );
