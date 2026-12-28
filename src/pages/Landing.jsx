@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
-import DashboardPreview from "@/components/DashboardPreview";
-import HeroArtwork from "@/components/HeroArtwork";
-import HowItWorks from "@/components/HowItWorks";
-import Philosophy from "@/components/Philosophy";
-import FinalCTA from "@/components/FinalCTA";
+import DashboardPreview from "@/components/landing/DashboardPreview";
+import HeroArtwork from "@/components/landing/HeroArtwork";
+import HowItWorks from "@/components/landing/HowItWorks";
+import Philosophy from "@/components/landing/Philosophy";
+import FinalCTA from "@/components/landing/FinalCTA";
 import { cn } from "@/lib/utils";
 
 export default function Landing() {

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { buttonVariants } from "@/components/ui/button";
-import GradualBlur from "@/components/GradualBlur/GradualBlur";
+import GradualBlur from "@/components/shared/GradualBlur/GradualBlur";
 import { cn } from "@/lib/utils";
 
 export default function PublicNavbar() {

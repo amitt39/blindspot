@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
-import PublicNavbar from "./PublicNavbar";
-import Footer from "@/components/Footer";
+import PublicNavbar from "@/components/shared/PublicNavbar";
+import Footer from "@/components/shared/Footer";
 
 export default function PublicLayout() {
   return (
