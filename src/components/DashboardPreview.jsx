@@ -52,7 +52,10 @@ export default function DashboardPreview() {
   return (
     <section
       aria-label="Decision analysis preview"
-      className="@container mt-6 flex w-full flex-wrap overflow-hidden rounded-2xl border border-border bg-card text-start wrap-anywhere text-card-foreground shadow-lg shadow-foreground/5 md:mt-8 md:mask-[linear-gradient(to_bottom,black_65%,transparent_100%)] dark:shadow-none"
+      className="@container mt-6 flex w-full flex-wrap overflow-hidden rounded-2xl border border-border bg-card text-start wrap-anywhere text-card-foreground shadow-lg shadow-foreground/5 md:mt-8 dark:shadow-none
+        mask-[linear-gradient(to_bottom,black_62%,#000e_72%,#0008_83%,#0002_94%,transparent_100%)]
+        md:mask-[linear-gradient(to_bottom,black_56%,#000e_67%,#0008_80%,#0002_92%,transparent_100%)]
+        lg:mask-[linear-gradient(to_bottom,black_65%,transparent_100%)]"
     >
       <Select.Root value={selectedId} onValueChange={setSelectedId} actionsRef={selectActions}>
         <Select.Trigger
