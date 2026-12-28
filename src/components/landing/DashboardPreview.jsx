@@ -57,13 +57,20 @@ export default function DashboardPreview() {
         md:mask-[linear-gradient(to_bottom,black_56%,#000e_67%,#0008_80%,#0002_92%,transparent_100%)]
         lg:mask-[linear-gradient(to_bottom,black_65%,transparent_100%)]"
     >
-      <Select.Root value={selectedId} onValueChange={setSelectedId} actionsRef={selectActions}>
+      <Select.Root
+        value={selectedId}
+        onValueChange={setSelectedId}
+        actionsRef={selectActions}
+      >
         <Select.Trigger
           ref={triggerRef}
           aria-label="Select a decision"
           className="flex w-full cursor-pointer items-center gap-3 rounded-t-2xl border-b border-sidebar-border bg-sidebar px-5 py-3 text-start leading-snug font-semibold tracking-tight text-sidebar-foreground hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sidebar-primary @max-3xs:px-2 @2xl:hidden"
         >
-          <FileText aria-hidden="true" className="size-4.5 shrink-0 @max-3xs:hidden" />
+          <FileText
+            aria-hidden="true"
+            className="size-4.5 shrink-0 @max-3xs:hidden"
+          />
           <Select.Value className="min-w-0 flex-1 text-balance">
             {selectedDecision.title}
           </Select.Value>
@@ -72,7 +79,11 @@ export default function DashboardPreview() {
           </Select.Icon>
         </Select.Trigger>
         <Select.Portal>
-          <Select.Positioner alignItemWithTrigger={false} sideOffset={4} className="z-50">
+          <Select.Positioner
+            alignItemWithTrigger={false}
+            sideOffset={4}
+            className="z-50"
+          >
             <Select.Popup
               aria-label="Decisions"
               className="max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-xl border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none"

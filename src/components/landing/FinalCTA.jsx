@@ -1,53 +1,14 @@
-import { useEffect, useRef, useState } from "react";
 import styles from "./FinalCTA.module.css";
-
-const phrases = [
-  "take the offer?",
-  "buy or rent?",
-  "trust my instincts?",
-  "pursue my passion?",
-  "give it another chance?",
-  "take a year off?",
-];
+import useRotatingPhrases from "@/hooks/useRotatingPhrases";
 
 export default function FinalCTA() {
-  const sectionRef = useRef(null);
-  const [index, setIndex] = useState(0);
-  const [motionEnabled, setMotionEnabled] = useState(false);
-  const [idle, setIdle] = useState(true);
-  const rotating = motionEnabled && idle;
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    const updateMotion = () => setMotionEnabled(visible && !reducedMotion.matches);
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries.at(-1).isIntersecting;
-      updateMotion();
-    });
-
-    observer.observe(sectionRef.current);
-    reducedMotion.addEventListener("change", updateMotion);
-    return () => {
-      observer.disconnect();
-      reducedMotion.removeEventListener("change", updateMotion);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!rotating) return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % phrases.length), 3000);
-    return () => clearInterval(timer);
-  }, [rotating]);
-
-  function updateIdle(event) {
-    setIdle(event.currentTarget.matches(":placeholder-shown:not(:focus)"));
-  }
-
+  const { index, sectionRef, updateIdle, rotating, phrases } =
+    useRotatingPhrases();
   return (
-    <section ref={sectionRef} className="@container pb-24 wrap-anywhere text-foreground md:pb-36">
+    <section
+      ref={sectionRef}
+      className="@container pb-24 wrap-anywhere text-foreground md:pb-36"
+    >
       <h2 className="font-[550] tracking-tight text-balance @2xl:text-xl">
         <label htmlFor="final-decision" dir="auto" className="cursor-text">
           Write the question you keep coming back to.
@@ -72,13 +33,15 @@ export default function FinalCTA() {
             data-rotating={rotating || undefined}
             className={`${styles.example} pointer-events-none col-start-1 row-start-1 grid min-w-0 grid-cols-[auto_1fr] items-baseline self-center font-semibold tracking-[-0.05em] text-balance`}
           >
-            <bdi className="whitespace-pre">Should I{" "}</bdi>
+            <bdi className="whitespace-pre">Should I </bdi>
             <em className="grid min-w-0 grid-cols-1 font-serif font-normal tracking-tight text-muted-foreground">
               {phrases.map((phrase, i) => (
                 <span
                   key={phrase}
                   data-current={i === index || undefined}
-                  data-previous={(i + 1) % phrases.length === index || undefined}
+                  data-previous={
+                    (i + 1) % phrases.length === index || undefined
+                  }
                   className={`${styles.phrase} col-start-1 row-start-1`}
                 >
                   {phrase}
