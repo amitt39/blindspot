@@ -1,4 +1,4 @@
-import Dashboard from "@/pages/Dashboard";
+import DashboardLayout from "./DashboardLayout";
 import PublicLayout from "./PublicLayout";
 
 export default function AnalyseLayout() {

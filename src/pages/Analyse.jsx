@@ -1,13 +1,25 @@
+import { useEffect } from "react";
+import { useBlocker } from "react-router";
 import DecisionForm from "@/components/analyse/DecisionForm";
 
 export default function Analyse() {
+  // Forward to a discarded result must leave the form and any new draft intact.
+  const blocker = useBlocker(
+    ({ historyAction, currentLocation, nextLocation }) =>
+      historyAction === "POP" &&
+      nextLocation.state?.decisionKey === currentLocation.key,
+  );
+
+  useEffect(() => {
+    if (blocker.state === "blocked") blocker.reset();
+  }, [blocker]);
+
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-8 text-foreground sm:py-10">
       {/* Reserve scrollbar space and keep focused fields clear of the sticky header. */}
       <style>
         {`
         html {
-          scrollbar-gutter: stable;
           scroll-padding-block: 8rem 4rem;
         }`}
       </style>

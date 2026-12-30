@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import DashboardPreview from "@/components/landing/DashboardPreview";
 import HeroArtwork from "@/components/landing/HeroArtwork";
 import { cn } from "@/lib/utils";

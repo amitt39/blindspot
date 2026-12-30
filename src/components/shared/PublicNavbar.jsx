@@ -1,5 +1,6 @@
+import BlindspotMark from "./BlindspotMark";
 import { Link } from "react-router";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import GradualBlur from "@/components/shared/GradualBlur/GradualBlur";
 import { cn } from "@/lib/utils";
 
@@ -20,12 +21,7 @@ export default function PublicNavbar() {
           to="/"
           className="inline-flex items-center gap-2 text-xl font-[650] tracking-[-0.04em] text-foreground"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-current">
-            <path
-              fillRule="evenodd"
-              d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24Zm3 4.5a5 5 0 1 0 0 10 5 5 0 1 0 0-10Z"
-            />
-          </svg>
+          <BlindspotMark className="size-6 shrink-0" />
           Blindspot
         </Link>
         <div className="ms-auto flex gap-2">

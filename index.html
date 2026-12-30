@@ -5,25 +5,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blindspot</title>
+  <style>
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+  </style>
+  <script>
+    // Match ThemeProvider before the stylesheet and React load.
+    (() => {
+      const saved = localStorage.getItem("blindspot-theme");
+      const dark = saved === "dark" ||
+        (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
 </head>
 
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
-<script>
-  const saved = localStorage.getItem("blindspot-theme");
-
-  const theme = ["light", "dark", "system"].includes(saved)
-    ? saved
-    : "system";
-
-  const isDark =
-    theme === "dark" ||
-    (theme === "system" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  document.documentElement.classList.toggle("dark", isDark);
-</script>
 
 </html>

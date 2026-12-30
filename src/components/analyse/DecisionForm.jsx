@@ -6,15 +6,18 @@ import { ChevronDown, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AdditionalContext from "./AdditionalContext";
 import usePlaceholderRotation from "@/hooks/usePlaceholderRotation";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
+import AuthRequiredModal from "@/components/auth/AuthRequiredModal";
+import { startGuestAnalysis } from "@/lib/guestAnalysis";
 
 const decisionText =
   "col-start-1 row-start-1 p-4 leading-relaxed sm:p-5 md:text-lg";
 
 export default function DecisionForm() {
   const location = useLocation();
-
+  const navigate = useNavigate();
   const [showContext, setShowContext] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const [formData, setFormData] = useState({
     decision: location.state?.decision ?? "",
@@ -81,6 +84,13 @@ export default function DecisionForm() {
     for (const [key, value] of Object.entries(formData)) {
       payload[key] = value.trim();
     }
+    const id = startGuestAnalysis(payload);
+    if (!id) {
+      setShowAuthModal(true);
+      return;
+    }
+
+    navigate(`/analyse/${id}`, { state: { decisionKey: location.key } });
   }
 
   return (
@@ -206,6 +216,11 @@ export default function DecisionForm() {
       >
         Analyse decision
       </Button>
+      <AuthRequiredModal
+        open={showAuthModal}
+        onOpenChange={setShowAuthModal}
+        description="You've used your free analysis in this browser. Sign in or create a free account to analyse another decision."
+      />
     </form>
   );
 }

@@ -1,5 +1,4 @@
 import DecisionCard from "../components/dashboard/DecisionCard";
-import PublicNavbar from "../components/shared/PublicNavbar";
 
 export default function Dashboard() {
   return (

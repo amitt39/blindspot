@@ -1,13 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================
-   Light theme
-   ========================= */
+Light theme
+========================= */
 
 :root {
   --background: #ffffff;
@@ -57,8 +58,8 @@
 }
 
 /* =========================
-   Dark theme
-   ========================= */
+Dark theme
+========================= */
 
 .dark {
   --background: #121110;
@@ -100,8 +101,8 @@
 }
 
 /* =========================
-   Tailwind theme mapping
-   ========================= */
+Tailwind theme mapping
+========================= */
 
 @theme inline {
   --font-sans: "Manrope", sans-serif;
@@ -160,8 +161,8 @@
 }
 
 /* =========================
-   Global styles
-   ========================= */
+Global styles
+========================= */
 
 @layer base {
   * {
@@ -170,6 +171,12 @@
 
   html {
     @apply font-sans;
+    scrollbar-gutter: stable;
+  }
+
+  /* The conversation owns the scrollbar on the results route. */
+  html:has(.analysis-workspace) {
+    scrollbar-gutter: auto;
   }
 
   body {
